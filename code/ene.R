@@ -12,7 +12,7 @@ suppressPackageStartupMessages({
 })
 
 run_ene <- function(
-    build = c("all", "prepare", "tables", "precision", "figures"),
+    build = c("all", "prepare", "tables", "validate", "precision", "figures"),
     force_rebuild = FALSE, render_report = FALSE) {
   build <- match.arg(build)
   invisible(render_report) # Compatibilidad con run_item().
@@ -23,14 +23,22 @@ run_ene <- function(
   precision_years <- c(2018L, 2025L)
   invalid_nationality <- c(0L, 898L, 999L)
 
-  project_dir <- here()
+  canonical_layout <- file.exists(here("nuevo_migra", "scripts", "items", "05_ene.R"))
+  project_dir <- if (canonical_layout) here("nuevo_migra") else here()
   raw_dir <- file.path(project_dir, "data", "raw", "ene", "anual")
   interim_dir <- file.path(project_dir, "data", "interim", "ene")
   final_dir <- file.path(project_dir, "data", "final", "ene")
-  report_dir <- file.path(project_dir, "reports", "ene")
-  tables_dir <- file.path(final_dir, "canonical")
-  figure_tables_dir <- file.path(project_dir, "tables", "ene")
-  figures_dir <- file.path(project_dir, "figures", "ene")
+  if (canonical_layout) {
+    report_dir <- file.path(project_dir, "reports", "05_ene")
+    tables_dir <- file.path(project_dir, "outputs", "tables", "05_ene", "canonical")
+    figure_tables_dir <- file.path(project_dir, "outputs", "tables", "05_ene", "figures")
+    figures_dir <- file.path(project_dir, "outputs", "figures", "05_ene", "canonical")
+  } else {
+    report_dir <- file.path(project_dir, "reports", "ene")
+    tables_dir <- file.path(final_dir, "canonical")
+    figure_tables_dir <- file.path(project_dir, "tables", "ene")
+    figures_dir <- file.path(project_dir, "figures", "ene")
+  }
   visual_validation_dir <- file.path(report_dir, "visual_validation")
   invisible(lapply(c(interim_dir, final_dir, report_dir, tables_dir), dir.create,
                    recursive = TRUE, showWarnings = FALSE))
@@ -322,7 +330,7 @@ run_ene <- function(
       "Distribucion regional del empleo extranjero","Ocupacion formal","Cotizacion previsional",
       "Cotizacion de salud","Seguro de desempleo","Vacaciones pagadas","Dias pagados por enfermedad",
       "Permiso de maternidad o paternidad","Guarderia infantil","Brechas de proteccion social",
-      "Cambio de indicadores","Brechas comparadas"
+      "Brechas comparadas"
     )
     stems <- c(
       "participacion_laboral_2012_2025","tasa_ocupacion_2012_2025","ocupacion_formal_informal_2025",
@@ -335,11 +343,10 @@ run_ene <- function(
       "distribucion_regional_empleo_extranjero_2025","ocupacion_formal_2018_2025",
       "cotizacion_previsional_2018_2025","cotizacion_salud_2018_2025","seguro_desempleo_2018_2025",
       "vacaciones_2018_2025","dias_pagados_enfermedad_2018_2025","permiso_maternidad_paternidad_2018_2025",
-      "guarderia_2018_2025","brechas_proteccion_social_2025","cambio_indicadores_2018_2025",
-      "brechas_comparadas_2018_2025"
+      "guarderia_2018_2025","brechas_proteccion_social_2025","brechas_comparadas_2018_2025"
     )
     tibble(number=seq_along(titles),filename=sprintf("figura_%02d_%s",seq_along(stems),stems),
-           title=titles,status=if_else(number %in% c(14,15,18,19,20,31),"nueva",
+           title=titles,status=if_else(number %in% c(14,15,18,19,20,30),"nueva",
                                       if_else(number==29,"reemplazo","corregida")))
   }
 
@@ -504,6 +511,40 @@ run_ene <- function(
       temporal_change_variance="No implementada: no se asume independencia entre anos"
     ),file.path(tables_dir,"ene_precision_alcance_2012_2025.csv"))
 
+    brief_precision <- if (canonical_layout) {
+      here("briefs","outputs","ene","tables","precision_ene_2025_resultados.csv")
+    } else {
+      NA_character_
+    }
+    if (!is.na(brief_precision) && file.exists(brief_precision)) {
+      norm <- function(x) {
+        x <- str_to_lower(iconv(x,from="UTF-8",to="ASCII//TRANSLIT"))
+        str_squish(str_replace_all(x,"[^a-z0-9 ]",""))
+      }
+      add_id <- function(x) x %>% mutate(
+        section_norm=norm(section),indicator_norm=norm(indicator),
+        location_norm=norm(coalesce(region_or_activity,"")),group_norm=norm(group),
+        metric_id=case_when(
+          str_detect(section_norm,"empleo nacional|evolucion nacional") ~ "employment_national",
+          section_norm=="formalidad" ~ paste("formality",group_norm,sep="|"),
+          str_detect(section_norm,"proteccion social") ~ paste("protection",indicator_norm,group_norm,sep="|"),
+          str_detect(section_norm,"distribucion territorial") ~ paste("regional",location_norm,sep="|"),
+          str_detect(section_norm,"actividad economica") ~ paste("activity",indicator_norm,location_norm,sep="|"),
+          TRUE ~ NA_character_))
+      current <- add_id(out %>% filter(year==2025L))
+      brief <- add_id(read_csv(brief_precision,show_col_types=FALSE))
+      precision_comparison <- current %>%
+        select(metric_id,current_estimate=estimate_percent,current_se=standard_error_pp) %>%
+        inner_join(brief %>% select(metric_id,brief_estimate=estimate_percent,brief_se=standard_error_pp),by="metric_id") %>%
+        mutate(estimate_difference=current_estimate-brief_estimate,se_difference=current_se-brief_se)
+      precision_summary <- precision_comparison %>% summarise(
+        comparisons=n(),max_abs_estimate_difference=max(abs(estimate_difference),na.rm=TRUE),
+        max_abs_se_difference=max(abs(se_difference),na.rm=TRUE),
+        status=if_else(max_abs_estimate_difference<=1e-7 & max_abs_se_difference<=1e-7,"PASS","FAIL"))
+      write_csv(precision_comparison,file.path(report_dir,"validacion_precision_policy_brief_detalle.csv"))
+      write_csv(precision_summary,file.path(report_dir,"validacion_precision_policy_brief_resumen.csv"))
+      if (precision_summary$status[[1]]=="FAIL") stop("ENE: diferencias de precision frente al Policy Brief.")
+    }
     out
   }
 
@@ -565,9 +606,12 @@ run_ene <- function(
       geom_text(aes(label=fmt_pct(.data[[value]])),hjust=-.15,size=3.6,color="#16324F")+
       scale_x_continuous(labels=function(x)paste0(x,"%"),expand=expansion(mult=c(0,.15)))+
       labs(x=xlab,y=NULL)+theme_datamigra()+theme(legend.position="none")+coord_cartesian(clip="off")
-    if (!is.null(reference)) p <- p+geom_vline(xintercept=reference,linetype="dashed",color="#D97732",linewidth=.8)+
+    if (!is.null(reference)) p <- p+
+      geom_vline(xintercept=reference,linetype="dashed",color="#D97732",linewidth=.8)+
       annotate("text",x=reference,y=Inf,label=paste0("Promedio nacional: ",fmt_pct(reference)),
-               angle=90,vjust=-.5,hjust=1.05,size=3.2,color="#A6531D")
+               vjust=-1.15,hjust=.5,size=3.2,color="#A6531D")+
+      scale_y_discrete(expand=expansion(add=c(.45,1.25)))+
+      theme(plot.margin=margin(t=28,r=22,b=12,l=12))
     p
   }
 
@@ -588,8 +632,7 @@ run_ene <- function(
       "Cotizaci\u00f3n previsional, 2018-2025","Cotizaci\u00f3n de salud, 2018-2025","Seguro de desempleo, 2018-2025",
       "Vacaciones pagadas, 2018-2025","D\u00edas pagados por enfermedad, 2018-2025",
       "Permiso de maternidad o paternidad, 2018-2025","Guarder\u00eda infantil, 2018-2025",
-      "Brechas de protecci\u00f3n social, 2025","Cambio de coberturas por nacionalidad, 2018-2025",
-      "Brechas de protecci\u00f3n social, 2018 y 2025")
+      "Brechas de protecci\u00f3n social, 2025","Brechas de protecci\u00f3n social, 2018 y 2025")
     title_en <- c(
       "Labor-force participation by nationality","Employment rate by nationality","Formal employment, 2025",
       "Pension contributions, 2025","Health contributions, 2025","Unemployment insurance, 2025",
@@ -602,17 +645,17 @@ run_ene <- function(
       "Regional distribution of foreign-national employment, 2025","Formal employment, 2018-2025",
       "Pension contributions, 2018-2025","Health contributions, 2018-2025","Unemployment insurance, 2018-2025",
       "Paid vacation, 2018-2025","Paid sick leave, 2018-2025","Maternity or paternity leave, 2018-2025",
-      "Childcare provision, 2018-2025","Social-protection gaps, 2025","Coverage changes by nationality, 2018-2025",
-      "Social-protection gaps, 2018 and 2025")
+      "Childcare provision, 2018-2025","Social-protection gaps, 2025","Social-protection gaps, 2018 and 2025")
     family <- c(rep("Panorama laboral",3),rep("Protecci\u00f3n social",7),rep("Poblaci\u00f3n",3),
                 rep("Actividad econ\u00f3mica",2),rep("Territorio",2),"Panorama laboral",rep("Territorio",2),
-                rep("Evoluci\u00f3n reciente",8),rep("Brechas y cambios",3))
+                rep("Evoluci\u00f3n reciente",8),rep("Brechas y cambios",2))
     period <- c("2012-2025","2012-2025","2025",rep("2025",7),"2012-2025","2012-2025","2012 y 2025",
-                "2025","2025","2025","2012 y 2025","2012-2025","2025","2025",rep("2018-2025",8),"2025","2018-2025","2018 y 2025")
+                "2025","2025","2025","2012 y 2025","2012-2025","2025","2025",rep("2018-2025",8),"2025","2018 y 2025")
     universe <- case_when(
       base$number %in% c(1,2) ~ "Poblaci\u00f3n de 15 a\u00f1os o m\u00e1s con nacionalidad clasificable",
       base$number %in% c(3,21) ~ "Poblaci\u00f3n ocupada con formalidad clasificable",
-      base$number %in% c(4:10,22:31) ~ "Trabajadores dependientes ocupados con respuesta v\u00e1lida",
+      base$number %in% c(4:10,22:30) ~ "Trabajadores dependientes ocupados con respuesta v\u00e1lida",
+      base$number==13 ~ "Poblaci\u00f3n de 15 a\u00f1os o m\u00e1s con edad y nacionalidad clasificables",
       base$number %in% c(14,15,18:20) ~ "Poblaci\u00f3n ocupada con nacionalidad clasificable",
       TRUE ~ "Poblaci\u00f3n con nacionalidad clasificable"
     )
@@ -625,7 +668,7 @@ run_ene <- function(
       base$number==15 ~ "Total de ocupados de cada actividad clasificada",
       base$number %in% c(16,17) ~ "Poblaci\u00f3n de cada regi\u00f3n",
       base$number==19 ~ "Total de ocupados de cada regi\u00f3n",
-      base$number %in% c(29,31) ~ "Diferencia entre coberturas chilena y extranjera",
+      base$number %in% c(29,30) ~ "Diferencia entre coberturas chilena y extranjera",
       TRUE ~ "Total del grupo representado"
     )
     description_es <- case_when(
@@ -636,9 +679,9 @@ run_ene <- function(
       base$number==20 ~ "Distribuci\u00f3n de las personas ocupadas extranjeras entre las regiones del pa\u00eds.",
       base$number==14 ~ "Ocho actividades que concentran la mayor proporci\u00f3n del empleo extranjero clasificado.",
       base$number==15 ~ "Ocho actividades publicables con mayor participaci\u00f3n extranjera dentro de su empleo.",
+      base$number==13 ~ "Distribuci\u00f3n de la poblaci\u00f3n de 15 a\u00f1os o m\u00e1s en cuatro grupos etarios, incluido el grupo de 65 a\u00f1os o m\u00e1s.",
       base$number==29 ~ "Diferencia en puntos porcentuales entre cobertura chilena y extranjera.",
-      base$number==30 ~ "Comparaci\u00f3n de coberturas por nacionalidad entre los a\u00f1os extremos.",
-      base$number==31 ~ "Evoluci\u00f3n de las brechas con signo entre 2018 y 2025.",
+      base$number==30 ~ "Evoluci\u00f3n de las brechas con signo entre 2018 y 2025.",
       TRUE ~ paste0("Resultados del indicador ",str_to_lower(title_es),".")
     )
     description_en <- case_when(
@@ -649,9 +692,9 @@ run_ene <- function(
       base$number==20 ~ "Distribution of employed foreign nationals across Chilean regions.",
       base$number==14 ~ "Eight activities accounting for the largest shares of classified foreign-national employment.",
       base$number==15 ~ "Eight publishable activities with the highest foreign-national employment shares.",
+      base$number==13 ~ "Distribution of the population aged 15 and over across four age groups, including ages 65 and over.",
       base$number==29 ~ "Percentage-point difference between Chilean and foreign-national coverage.",
-      base$number==30 ~ "Coverage by nationality in the first and last years.",
-      base$number==31 ~ "Change in signed coverage gaps between 2018 and 2025.",
+      base$number==30 ~ "Change in signed coverage gaps between 2018 and 2025.",
       TRUE ~ paste0("Results for ",str_to_lower(title_en),".")
     )
     base %>% transmute(
@@ -663,26 +706,15 @@ run_ene <- function(
       weight="fact_anual",
       methodological_note="Nacionalidad M49; 152 identifica nacionalidad chilena. Nacionalidad no equivale a pa\u00eds de nacimiento.",
       precision_scope=case_when(
-        number %in% c(3:10,14,15,18,19,21:29,31) ~ "Precisi\u00f3n disponible para 2018 y/o 2025 seg\u00fan el producto",
+        number %in% c(3:10,14,15,18,19,21:30) ~ "Precisi\u00f3n disponible para 2018 y/o 2025 seg\u00fan el producto",
         TRUE ~ "Serie descriptiva; precisi\u00f3n no implementada para todos los a\u00f1os"))
   }
 
   product_crosswalk <- function(manifest) {
-    old_number <- c(1:13,14,NA,15,16,NA,NA,NA,17:26,NA)
-    old_stems <- c(
-      "participacion_laboral_2012_2025","tasa_ocupacion_2012_2025","ocupacion_formal_informal_2025",
-      "cotizacion_previsional_2025","cotizacion_salud_2025","seguro_desempleo_2025","vacaciones_2025",
-      "dias_pagados_enfermedad_2025","permiso_maternidad_2025","guarderia_2025",
-      "share_poblacion_migrante_2012_2025","stock_poblacion_2012_2025","estructura_etaria_2012_2025",
-      "sectores_economicos_migrantes_2025",NA,"share_migrantes_region_2025","cambio_region_2012_2025",
-      NA,NA,NA,"ocupacion_formal_2018_2025","cotizacion_previsional_2018_2025","cotizacion_salud_2018_2025",
-      "seguro_desempleo_2018_2025","vacaciones_2018_2025","dias_pagados_enfermedad_2018_2025",
-      "permiso_maternidad_2018_2025","guarderia_2018_2025","brecha_indicadores_2025",
-      "cambio_indicadores_2018_2025",NA)
     manifest %>% mutate(
-      old_number=old_number,
-      old_png=if_else(is.na(old_number),NA_character_,sprintf("figura_%02d_%s.png",old_number,old_stems)),
-      action=case_when(number %in% c(14,29)~"reemplazar",is.na(old_number)~"incorporar",TRUE~"corregir")) %>%
+      old_number=c(1:29,31),
+      old_png=c(png_file[1:29],"figura_31_brechas_comparadas_2018_2025.png"),
+      action=case_when(number==30~"renumerar",number %in% c(13,15,19)~"corregir",TRUE~"conservar")) %>%
       select(old_number,new_number=number,old_png,new_png=png_file,title_es,action)
   }
 
@@ -711,7 +743,7 @@ run_ene <- function(
       select(year,standard_error_pp,ci_lower_percent,ci_upper_percent,sample_n,
              quality_classification,publication_recommendation)
 
-    data <- vector("list",31)
+    data <- vector("list",30)
     data[[1]] <- national %>% transmute(year,nationality,n=n_labor_force,
       numerator=labor_force_population,denominator=pet_population,estimate=participation_rate,
       unit="Porcentaje",precision_status=precision_status(year))
@@ -785,10 +817,7 @@ run_ene <- function(
       year,indicator_id,indicator=short_label,coverage_chilena=Chilena,
       coverage_extranjera=Extranjera,estimate=gap,unit="Puntos porcentuales") %>%
       left_join(gap_precision %>% filter(year==2025L),by=c("year","indicator_id"))
-    data[[30]] <- outputs$indicator_change %>% pivot_wider(names_from=year,values_from=value,names_prefix="coverage_") %>%
-      mutate(change=coverage_2025-coverage_2018,unit="Puntos porcentuales",
-             precision_status="Cambio temporal descriptivo")
-    data[[31]] <- outputs$gaps %>% filter(year %in% c(2018L,2025L)) %>% transmute(
+    data[[30]] <- outputs$gaps %>% filter(year %in% c(2018L,2025L)) %>% transmute(
       year,indicator_id,indicator=short_label,coverage_chilena=Chilena,
       coverage_extranjera=Extranjera,estimate=gap,unit="Puntos porcentuales") %>%
       left_join(gap_precision,by=c("year","indicator_id")) %>%
@@ -797,7 +826,7 @@ run_ene <- function(
   }
 
   build_plots <- function(data) {
-    plots <- vector("list",31)
+    plots <- vector("list",30)
     plots[[1]] <- line_plot(data[[1]],"estimate","Tasa de participaci\u00f3n")
     plots[[2]] <- line_plot(data[[2]],"estimate","Tasa de ocupaci\u00f3n")
     plots[[3]] <- two_group_bar(data[[3]],"estimate")
@@ -810,7 +839,7 @@ run_ene <- function(
       geom_line(linewidth=1.15)+geom_point(size=2.4)+scale_color_manual(values=color_nationality)+
       scale_x_continuous(breaks=data[[12]]$year)+scale_y_continuous(labels=label_number(scale=1e-6,suffix=" M",decimal.mark=","))+
       labs(x=NULL,y="Personas estimadas")+theme_datamigra()
-    plots[[13]] <- ggplot(data[[13]],aes(y=factor(age_group,levels=rev(c("15 a 29","30 a 44","45 a 64","65 y mas"))),
+    plots[[13]] <- ggplot(data[[13]],aes(y=factor(age_group,levels=rev(c("15 a 29","30 a 44","45 a 64","65 y más"))),
                                         x=estimate,fill=factor(year)))+
       geom_col(position=position_dodge(width=.75),width=.68)+facet_wrap(~nationality,ncol=2)+
       scale_fill_manual(values=c(`2012`="#93A4B8",`2025`="#2F7FB8"))+
@@ -849,16 +878,9 @@ run_ene <- function(
       scale_fill_manual(values=c("Mayor cobertura chilena"="#2F7FB8","Mayor cobertura extranjera"="#F28E2B"))+
       scale_x_continuous(expand=expansion(mult=c(.18,.18)))+labs(x="Brecha (Chile - extranjera), puntos porcentuales",y=NULL)+
       theme_datamigra()+coord_cartesian(clip="off")
-    d30 <- data[[30]] %>% mutate(indicator_plot=factor(str_wrap(indicator,25),levels=rev(unique(str_wrap(indicator,25)))))
-    plots[[30]] <- ggplot(d30,aes(y=indicator_plot))+geom_segment(aes(x=coverage_2018,xend=coverage_2025,yend=indicator_plot),
-      color="#C6D1DB",linewidth=1)+geom_point(aes(x=coverage_2018,color="2018"),size=2.8)+
-      geom_point(aes(x=coverage_2025,color="2025"),size=2.8)+facet_wrap(~group,ncol=2)+
-      scale_color_manual(values=c(`2018`="#93A4B8",`2025`="#2F7FB8"))+
-      scale_x_continuous(labels=function(x)paste0(x,"%"),limits=c(0,100))+
-      labs(x="Cobertura",y=NULL)+theme_datamigra()
-    d31 <- data[[31]] %>% mutate(indicator_plot=factor(str_wrap(indicator,25),
+    d30 <- data[[30]] %>% mutate(indicator_plot=factor(str_wrap(indicator,25),
       levels=rev(unique(str_wrap(indicator,25)))),year=factor(year))
-    plots[[31]] <- ggplot(d31,aes(y=indicator_plot,x=estimate,fill=year))+
+    plots[[30]] <- ggplot(d30,aes(y=indicator_plot,x=estimate,fill=year))+
       geom_col(position=position_dodge(width=.7),width=.62)+geom_vline(xintercept=0,color="#526777",linewidth=.5)+
       scale_fill_manual(values=c(`2018`="#93A4B8",`2025`="#2F7FB8"))+
       scale_x_continuous(expand=expansion(mult=c(.15,.15)))+
@@ -869,9 +891,16 @@ run_ene <- function(
   generate_figures <- function(outputs,precision) {
     manifest <- editorial_manifest(); crosswalk <- product_crosswalk(manifest)
     data <- build_figure_data(outputs,precision); plots <- build_plots(data)
-    dimensions <- tibble(number=1:31,width=8.8,height=5.8) %>% mutate(
-      height=case_when(number %in% c(14:17,19,20,29:31)~7.6,number==13~6.2,TRUE~height))
-    for (i in 1:31) {
+    dimensions <- tibble(number=1:30,width=8.8,height=5.8) %>% mutate(
+      height=case_when(number %in% c(14:17,19,20,29:30)~7.6,number==13~6.2,TRUE~height))
+    active_figures <- c(file.path(figures_dir,manifest$png_file),
+                        file.path(figures_dir,sub("[.]png$",".pdf",manifest$png_file)))
+    active_tables <- file.path(figure_tables_dir,manifest$csv_file)
+    stale_figures <- setdiff(list.files(figures_dir,"^figura_.*[.](png|pdf)$",full.names=TRUE),active_figures)
+    stale_tables <- setdiff(list.files(figure_tables_dir,"^figura_.*[.]csv$",full.names=TRUE),active_tables)
+    if (length(stale_figures)) unlink(stale_figures)
+    if (length(stale_tables)) unlink(stale_tables)
+    for (i in 1:30) {
       write_csv(data[[i]],file.path(figure_tables_dir,manifest$csv_file[[i]]),na="")
       export_plot(plots[[i]],file.path(figures_dir,manifest$png_file[[i]]),
                   width=dimensions$width[[i]],height=dimensions$height[[i]])
@@ -883,7 +912,7 @@ run_ene <- function(
     if (requireNamespace("patchwork",quietly=TRUE)) {
       sheets <- list(
         panorama=c(1,2,3,18,21),proteccion_2025=4:10,poblacion=c(11:13),
-        actividad=14:15,territorio=c(16,17,19,20),evolucion=c(22:31))
+        actividad=14:15,territorio=c(16,17,19,20),evolucion=22:28,brechas=29:30)
       for (sheet_name in names(sheets)) {
         ids <- sheets[[sheet_name]]
         titled <- map(ids,~plots[[.x]]+labs(title=sprintf("%02d. %s",.x,manifest$title_es[[.x]]))+
@@ -894,7 +923,7 @@ run_ene <- function(
       }
     }
     validation <- tibble(
-      check=c("manifest_31","unique_numbers","png_31","pdf_31","csv_31","non_empty_files",
+      check=c("manifest_30","unique_numbers","png_30","pdf_30","csv_30","non_empty_files",
               "regional_distribution_100","activity_distribution_100","no_non_publish_activity"),
       value=c(nrow(manifest),n_distinct(manifest$number),
               length(list.files(figures_dir,"[.]png$")),length(list.files(figures_dir,"[.]pdf$")),
@@ -902,10 +931,10 @@ run_ene <- function(
               all(file.info(c(list.files(figures_dir,full.names=TRUE),list.files(figure_tables_dir,full.names=TRUE)))$size>0),
               sum(data[[20]]$estimate),sum(outputs$activity$distribution_within_group_Extranjera),
               !any(data[[15]]$publication_recommendation=="do not publish",na.rm=TRUE)),
-      status=c(ifelse(nrow(manifest)==31,"PASS","FAIL"),ifelse(n_distinct(manifest$number)==31,"PASS","FAIL"),
-               ifelse(length(list.files(figures_dir,"[.]png$"))==31,"PASS","FAIL"),
-               ifelse(length(list.files(figures_dir,"[.]pdf$"))==31,"PASS","FAIL"),
-               ifelse(length(list.files(figure_tables_dir,"[.]csv$"))==31,"PASS","FAIL"),
+      status=c(ifelse(nrow(manifest)==30,"PASS","FAIL"),ifelse(n_distinct(manifest$number)==30,"PASS","FAIL"),
+               ifelse(length(list.files(figures_dir,"[.]png$"))==30,"PASS","FAIL"),
+               ifelse(length(list.files(figures_dir,"[.]pdf$"))==30,"PASS","FAIL"),
+               ifelse(length(list.files(figure_tables_dir,"[.]csv$"))==30,"PASS","FAIL"),
                ifelse(all(file.info(c(list.files(figures_dir,full.names=TRUE),list.files(figure_tables_dir,full.names=TRUE)))$size>0),"PASS","FAIL"),
                ifelse(abs(sum(data[[20]]$estimate)-100)<1e-8,"PASS","FAIL"),
                ifelse(abs(sum(outputs$activity$distribution_within_group_Extranjera)-100)<1e-8,"PASS","FAIL"),
@@ -913,6 +942,46 @@ run_ene <- function(
     write_csv(validation,file.path(report_dir,"validacion_productos_ene.csv"))
     if (any(validation$status=="FAIL")) stop("ENE: fallo la validacion de productos.")
     invisible(list(manifest=manifest,crosswalk=crosswalk,data=data,plots=plots,validation=validation))
+  }
+
+  validate_against_brief <- function(outputs) {
+    if (!canonical_layout) stop("ENE: la validación contra el Policy Brief solo está disponible en el proyecto canónico.")
+    brief_dir <- here("briefs","outputs","ene","tables")
+    refs <- list(
+      national=read_csv(file.path(brief_dir,"empleo_evolucion_nacionalidad_2012_2025.csv"),show_col_types=FALSE),
+      regional=read_csv(file.path(brief_dir,"empleo_regional_2025.csv"),show_col_types=FALSE),
+      formality=read_csv(file.path(brief_dir,"empleo_formalidad_nacionalidad_2018_2025.csv"),show_col_types=FALSE),
+      protection=read_csv(file.path(brief_dir,"proteccion_social_niveles_2018_2025.csv"),show_col_types=FALSE),
+      activity=read_csv(file.path(brief_dir,"empleo_actividad_resultados_completos_2025.csv"),show_col_types=FALSE))
+    compare_values <- function(a,b,keys,values,component) {
+      z <- inner_join(a %>% select(all_of(c(keys,values))),b %>% select(all_of(c(keys,values))),
+                      by=keys,suffix=c("_current","_brief"))
+      bind_rows(lapply(values,function(v) transmute(z,component=component,across(all_of(keys)),measure=v,
+                                                    current=.data[[paste0(v,"_current")]],
+                                                    brief=.data[[paste0(v,"_brief")]],difference=current-brief)))
+    }
+    comparisons <- bind_rows(
+      compare_values(outputs$national,refs$national,c("year","nationality"),
+        c("population","pet_population","labor_force_population","occupied_population",
+          "participation_rate","employment_rate","unemployment_rate","employment_share"),"national"),
+      compare_values(outputs$regional_employment,refs$regional,"region",
+        c("occupied_expanded_Chilena","occupied_expanded_Extranjera",
+          "foreign_employment_distribution","foreign_share_regional_employment"),"regional"),
+      compare_values(outputs$formality %>% filter(year %in% c(2018L,2025L)),refs$formality,
+        c("year","nationality"),c("valid_weight","formal_weight","formality_rate"),"formality"),
+      compare_values(outputs$protection %>% filter(year %in% c(2018L,2025L)) %>%
+        mutate(group=recode(group,Chilena="Chilenos",Extranjera="Extranjeros")),refs$protection,
+        c("year","group","indicator_id"),c("valid_weight","affirmative_weight","coverage"),"protection"),
+      compare_values(outputs$activity,refs$activity,"activity_code",
+        c("expanded_Chilena","expanded_Extranjera","distribution_within_group_Extranjera",
+          "foreign_share_activity","foreign_share_national","location_quotient"),"activity"))
+    summary <- comparisons %>% group_by(component) %>% summarise(
+      comparisons=n(),max_abs_difference=max(abs(difference),na.rm=TRUE),
+      status=if_else(max_abs_difference<=1e-7,"PASS","FAIL"),.groups="drop")
+    write_csv(comparisons,file.path(report_dir,"validacion_policy_brief_detalle.csv"))
+    write_csv(summary,file.path(report_dir,"validacion_policy_brief_resumen.csv"))
+    if (any(summary$status=="FAIL")) stop("ENE: diferencias frente al Policy Brief.")
+    summary
   }
 
   load_or_build_precision <- function(panel,force=FALSE) {
@@ -927,7 +996,8 @@ run_ene <- function(
   }
 
   panel <- load_panel(); outputs <- NULL
-  if (build %in% c("all","tables","precision","figures")) outputs <- write_product_tables(panel)
+  if (build %in% c("all","tables","validate","precision","figures")) outputs <- write_product_tables(panel)
+  if (build=="validate") print(validate_against_brief(outputs))
   if (build=="precision") precision_tables(panel)
   if (build %in% c("all","figures")) {
     precision <- load_or_build_precision(panel,force=FALSE)

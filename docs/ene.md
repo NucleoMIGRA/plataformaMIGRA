@@ -69,7 +69,7 @@ run_ene(build = "all", force_rebuild = TRUE)
 ```
 
 El proceso construye bases armonizadas en `data/interim/ene/` y
-`data/final/ene/`, y exporta 31 PNG en `figures/ene/` y sus 31 CSV asociados en
+`data/final/ene/`, y exporta 30 PNG en `figures/ene/` y sus 30 CSV asociados en
 `tables/ene/`. También puede ejecutarse por etapas con `build = "prepare"`,
 `"tables"`, `"precision"` o `"figures"`.
 
