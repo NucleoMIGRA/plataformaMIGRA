@@ -1,0 +1,3 @@
+year,nationality,indicator,short_label,n,numerator,denominator,estimate,unit,standard_error_pp,ci_lower_percent,ci_upper_percent,sample_n,quality_classification,publication_recommendation
+2025,Chilena,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,111343,4888474.099741589,5945327.322476258,82.22380088747606,Porcentaje,0.2185945169925203,81.79528416476523,82.65231761018687,111343,reliable,publish
+2025,Extranjera,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,7545,554547.9300228811,743150.5250918659,74.62121216348864,Porcentaje,0.9975647622761322,72.66454469174815,76.57787963522912,7545,reliable,publish

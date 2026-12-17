@@ -1,0 +1,17 @@
+year,nationality,indicator,short_label,n,numerator,denominator,estimate,unit,standard_error_pp,ci_lower_percent,ci_upper_percent,sample_n,quality_classification,publication_recommendation,precision_status
+2018,Chilena,Vacaciones pagadas,Vacaciones pagadas,128380,4491529.256981394,5860975.294800631,76.63450246865747,Porcentaje,0.29945774930021396,76.04743193400601,77.22157300330895,128380,reliable,publish,Disponible
+2018,Extranjera,Vacaciones pagadas,Vacaciones pagadas,4162,424059.0102371351,559673.0134577209,75.7690651577521,Porcentaje,1.5179396238397869,72.78880517436266,78.7493251411415,4162,reliable,publish,Disponible
+2019,Chilena,Vacaciones pagadas,Vacaciones pagadas,127755,4575142.379804484,5881297.441134402,77.79137895331505,Porcentaje,,,,,,,No disponible para este ano
+2019,Extranjera,Vacaciones pagadas,Vacaciones pagadas,5484,522029.5059038115,681540.2801255233,76.59554704641465,Porcentaje,,,,,,,No disponible para este ano
+2020,Chilena,Vacaciones pagadas,Vacaciones pagadas,77701,4269113.179311223,5111309.792257507,83.52288068662901,Porcentaje,,,,,,,No disponible para este ano
+2020,Extranjera,Vacaciones pagadas,Vacaciones pagadas,3330,526957.6656479819,636324.6528723227,82.81270626076386,Porcentaje,,,,,,,No disponible para este ano
+2021,Chilena,Vacaciones pagadas,Vacaciones pagadas,100121,4310725.252015748,5219971.602270568,82.58139278268644,Porcentaje,,,,,,,No disponible para este ano
+2021,Extranjera,Vacaciones pagadas,Vacaciones pagadas,4612,575309.6087017781,703435.6150278684,81.78568107885549,Porcentaje,,,,,,,No disponible para este ano
+2022,Chilena,Vacaciones pagadas,Vacaciones pagadas,98173,4641606.550435977,5621717.657776775,82.56562910118821,Porcentaje,,,,,,,No disponible para este ano
+2022,Extranjera,Vacaciones pagadas,Vacaciones pagadas,6006,595738.4672277585,751074.531798106,79.31815578961704,Porcentaje,,,,,,,No disponible para este ano
+2023,Chilena,Vacaciones pagadas,Vacaciones pagadas,107560,4848145.143541822,5791207.962315122,83.71561123499534,Porcentaje,,,,,,,No disponible para este ano
+2023,Extranjera,Vacaciones pagadas,Vacaciones pagadas,7059,581980.3068398364,747123.2883840981,77.89615393980849,Porcentaje,,,,,,,No disponible para este ano
+2024,Chilena,Vacaciones pagadas,Vacaciones pagadas,111532,5058518.186536237,6012915.122861271,84.12755016786465,Porcentaje,,,,,,,No disponible para este ano
+2024,Extranjera,Vacaciones pagadas,Vacaciones pagadas,7439,592733.7769244406,751001.5657326289,78.92577112621697,Porcentaje,,,,,,,No disponible para este ano
+2025,Chilena,Vacaciones pagadas,Vacaciones pagadas,113237,5125232.864117479,6080711.079941748,84.28673549420766,Porcentaje,0.1972505482208663,83.90005993964547,84.67341104876986,113237,reliable,publish,Disponible
+2025,Extranjera,Vacaciones pagadas,Vacaciones pagadas,7725,620758.4667555399,769016.1026675103,80.72112724327819,Porcentaje,0.8743507283644693,79.00613881853545,82.43611566802096,7725,reliable,publish,Disponible

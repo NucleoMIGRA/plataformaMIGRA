@@ -1,5 +1,3 @@
-migrant_status,response,weighted_n,share
-Chilenos,Si,4628532.563997,77.58722977940829
-Chilenos,No,1337052.9803723337,22.412770220591703
-Migrantes,Si,660071.8462550536,80.62032167071378
-Migrantes,No,158669.42465063176,19.37967832928623
+year,nationality,indicator,short_label,n,numerator,denominator,estimate,unit,standard_error_pp,ci_lower_percent,ci_upper_percent,sample_n,quality_classification,publication_recommendation
+2025,Chilena,Seguro de desempleo,Seguro de desempleo,112169,4675499.266799039,6021626.364117666,77.645124158814,Porcentaje,0.24915146234051788,77.15670583263787,78.13354248499013,112169,reliable,publish
+2025,Extranjera,Seguro de desempleo,Seguro de desempleo,7678,613060.9330414896,762576.7880992783,80.39333777383169,Porcentaje,0.8384382557167663,78.74878881601191,82.03788673165148,7678,reliable,publish

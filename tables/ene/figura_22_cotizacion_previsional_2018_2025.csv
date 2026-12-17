@@ -1,0 +1,17 @@
+year,nationality,indicator,short_label,n,numerator,denominator,estimate,unit,standard_error_pp,ci_lower_percent,ci_upper_percent,sample_n,quality_classification,publication_recommendation,precision_status
+2018,Chilena,Cotización previsional,Cotización previsional,129052,4877663.22453399,5897087.169003093,82.71309351119127,Porcentaje,0.24538553550791775,82.23202859347579,83.19415842890675,129052,reliable,publish,Disponible
+2018,Extranjera,Cotización previsional,Cotización previsional,4220,474148.4713249721,569470.107837406,83.26134502925483,Porcentaje,1.3269642359243998,80.65604467432928,85.86664538418037,4220,reliable,publish,Disponible
+2019,Chilena,Cotización previsional,Cotización previsional,128406,4925456.2977089705,5915421.963386467,83.26466527992604,Porcentaje,,,,,,,No disponible para este ano
+2019,Extranjera,Cotización previsional,Cotización previsional,5554,576212.2909254137,689487.3177897064,83.57112249324338,Porcentaje,,,,,,,No disponible para este ano
+2020,Chilena,Cotización previsional,Cotización previsional,78216,4553254.630127483,5151259.4066929035,88.39109566510186,Porcentaje,,,,,,,No disponible para este ano
+2020,Extranjera,Cotización previsional,Cotización previsional,3383,566918.9924719583,648135.002744103,87.46927570208541,Porcentaje,,,,,,,No disponible para este ano
+2021,Chilena,Cotización previsional,Cotización previsional,100685,4665871.430304415,5260382.10078058,88.69833675413147,Porcentaje,,,,,,,No disponible para este ano
+2021,Extranjera,Cotización previsional,Cotización previsional,4661,617120.7540375189,713693.1262591751,86.4686419599078,Porcentaje,,,,,,,No disponible para este ano
+2022,Chilena,Cotización previsional,Cotización previsional,98705,4996939.350553987,5661240.022397946,88.2658098011082,Porcentaje,,,,,,,No disponible para este ano
+2022,Extranjera,Cotización previsional,Cotización previsional,6063,633623.1674386528,759987.6429654066,83.3728249799312,Porcentaje,,,,,,,No disponible para este ano
+2023,Chilena,Cotización previsional,Cotización previsional,108046,5137635.028421601,5823844.231634678,88.21724661718044,Porcentaje,,,,,,,No disponible para este ano
+2023,Extranjera,Cotización previsional,Cotización previsional,7116,614158.617010118,754797.0410376911,81.3673853524619,Porcentaje,,,,,,,No disponible para este ano
+2024,Chilena,Cotización previsional,Cotización previsional,111886,5311286.298355913,6034627.028428749,88.01349732692304,Porcentaje,,,,,,,No disponible para este ano
+2024,Extranjera,Cotización previsional,Cotización previsional,7474,611901.3631922718,755006.6521694827,81.04582409095293,Porcentaje,,,,,,,No disponible para este ano
+2025,Chilena,Cotización previsional,Cotización previsional,113548,5371826.265287351,6103528.90613489,88.01181001842922,Porcentaje,0.17163087356933415,87.67535740110567,88.34826263575279,113548,reliable,publish,Disponible
+2025,Extranjera,Cotización previsional,Cotización previsional,7759,647014.2622446517,772714.5609444785,83.73263491421916,Porcentaje,0.8417207186354254,82.08164914270766,85.38362068573066,7759,reliable,publish,Disponible

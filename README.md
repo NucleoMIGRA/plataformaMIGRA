@@ -8,7 +8,9 @@ DataMigra es una plataforma pública del Núcleo Milenio Migra para consultar, v
 plataformaMIGRA/
 ├── README.md
 ├── code/
+├── docs/
 ├── figures/
+├── metadata/
 └── tables/
 ```
 
@@ -16,6 +18,10 @@ plataformaMIGRA/
   scripts en R organizados por fuente. Cada archivo documenta el flujo general de trabajo desde datos originales hasta figuras y tablas publicables.
 - `figures/`:
   figuras finales en formato PNG, ordenadas según la secuencia editorial visible en DataMigra.
+- `docs/`:
+  documentación metodológica específica para las fuentes que requieren instrucciones adicionales de reproducción.
+- `metadata/`:
+  manifiestos de productos y tablas complementarias de precisión estadística.
 - `tables/`:
   tablas espejo en CSV para replicar rápidamente muchas de las figuras publicadas.
 
@@ -54,6 +60,8 @@ Los scripts documentan el flujo conceptual `raw -> interim -> final -> figures/t
 6. exportación de productos.
 
 Algunos de esos insumos no se distribuyen dentro de esta carpeta pública. Por eso, los scripts documentan claramente qué esperan como entrada, aunque no siempre puedan ejecutarse de forma autónoma solo con el contenido aquí disponible.
+
+La implementación ENE es reproducible desde los microdatos anuales originales. Sus dependencias, estructura de entrada, definiciones y alcance de precisión están documentados en [`docs/ene.md`](docs/ene.md).
 
 ### `figures/`
 

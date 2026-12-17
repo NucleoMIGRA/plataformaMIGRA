@@ -1,5 +1,3 @@
-migrant_status,response,weighted_n,share
-Chilenos,Si,5290598.834669694,87.73302372328935
-Chilenos,No,739740.2670080106,12.266976276710658
-Migrantes,Si,685730.3262159884,83.00748546252036
-Migrantes,No,140376.28621188735,16.992514537479636
+year,nationality,indicator,short_label,n,numerator,denominator,estimate,unit,standard_error_pp,ci_lower_percent,ci_upper_percent,sample_n,quality_classification,publication_recommendation
+2025,Chilena,Días pagados por enfermedad,Días pagados por enfermedad,113261,5342764.002904338,6086966.803185297,87.77383178939763,Porcentaje,0.17366104436455546,87.43339936402174,88.11426421477354,113261,reliable,publish
+2025,Extranjera,Días pagados por enfermedad,Días pagados por enfermedad,7727,633520.9475698202,769355.2478622091,82.34439803071095,Porcentaje,0.8705377490221723,80.63688854459508,84.0519075168268,7727,reliable,publish

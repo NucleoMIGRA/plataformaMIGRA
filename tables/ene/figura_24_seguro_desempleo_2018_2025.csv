@@ -1,0 +1,17 @@
+year,nationality,indicator,short_label,n,numerator,denominator,estimate,unit,standard_error_pp,ci_lower_percent,ci_upper_percent,sample_n,quality_classification,publication_recommendation,precision_status
+2018,Chilena,Seguro de desempleo,Seguro de desempleo,127498,4470735.923212376,5824952.5019313935,76.75145714458623,Porcentaje,0.27130159363931994,76.21958518623151,77.28332910294094,127498,reliable,publish,Disponible
+2018,Extranjera,Seguro de desempleo,Seguro de desempleo,4160,457540.1066032441,559800.2918457985,81.73273813320505,Porcentaje,1.3686478861874625,79.04558472520341,84.4198915412067,4160,reliable,publish,Disponible
+2019,Chilena,Seguro de desempleo,Seguro de desempleo,126950,4521717.2857335815,5849123.848700459,77.30589063759017,Porcentaje,,,,,,,No disponible para este ano
+2019,Extranjera,Seguro de desempleo,Seguro de desempleo,5461,550193.3674219762,676189.8370859306,81.36670166370118,Porcentaje,,,,,,,No disponible para este ano
+2020,Chilena,Seguro de desempleo,Seguro de desempleo,76689,4005266.3965760316,5044634.511398637,79.3965625760579,Porcentaje,,,,,,,No disponible para este ano
+2020,Extranjera,Seguro de desempleo,Seguro de desempleo,3262,520535.4848465815,620206.0657581665,83.92944113022445,Porcentaje,,,,,,,No disponible para este ano
+2021,Chilena,Seguro de desempleo,Seguro de desempleo,99495,4089159.8585233493,5184067.354778266,78.87937363997177,Porcentaje,,,,,,,No disponible para este ano
+2021,Extranjera,Seguro de desempleo,Seguro de desempleo,4591,586921.7375095212,700315.7762046588,83.80815589937538,Porcentaje,,,,,,,No disponible para este ano
+2022,Chilena,Seguro de desempleo,Seguro de desempleo,97565,4401275.9484904455,5583691.239778281,78.82377014573629,Porcentaje,,,,,,,No disponible para este ano
+2022,Extranjera,Seguro de desempleo,Seguro de desempleo,5988,603632.2804985193,747264.6539629928,80.77891511357545,Porcentaje,,,,,,,No disponible para este ano
+2023,Chilena,Seguro de desempleo,Seguro de desempleo,106526,4495333.853730579,5733277.167630116,78.40775393017937,Porcentaje,,,,,,,No disponible para este ano
+2023,Extranjera,Seguro de desempleo,Seguro de desempleo,7011,581254.5711714404,740054.9179934497,78.54208613969175,Porcentaje,,,,,,,No disponible para este ano
+2024,Chilena,Seguro de desempleo,Seguro de desempleo,110593,4669552.607907838,5957555.832936283,78.38034151677215,Porcentaje,,,,,,,No disponible para este ano
+2024,Extranjera,Seguro de desempleo,Seguro de desempleo,7408,585561.2452985711,747254.4776725821,78.36169106973772,Porcentaje,,,,,,,No disponible para este ano
+2025,Chilena,Seguro de desempleo,Seguro de desempleo,112169,4675499.266799039,6021626.364117666,77.645124158814,Porcentaje,0.24915146234051788,77.15670583263787,78.13354248499013,112169,reliable,publish,Disponible
+2025,Extranjera,Seguro de desempleo,Seguro de desempleo,7678,613060.9330414896,762576.7880992783,80.39333777383169,Porcentaje,0.8384382557167663,78.74878881601191,82.03788673165148,7678,reliable,publish,Disponible

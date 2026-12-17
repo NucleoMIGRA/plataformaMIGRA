@@ -1,5 +1,3 @@
-migrant_status,response,weighted_n,share
-Chilenos,Si,5319623.713674611,87.97717620512441
-Chilenos,No,726971.4865072728,12.022823794875588
-Migrantes,Si,699261.0242689166,84.27147256070315
-Migrantes,No,130510.90568664328,15.72852743929685
+year,nationality,indicator,short_label,n,numerator,denominator,estimate,unit,standard_error_pp,ci_lower_percent,ci_upper_percent,sample_n,quality_classification,publication_recommendation
+2025,Chilena,Cotización previsional,Cotización previsional,113548,5371826.265287351,6103528.90613489,88.01181001842922,Porcentaje,0.17163087356933415,87.67535740110567,88.34826263575279,113548,reliable,publish
+2025,Extranjera,Cotización previsional,Cotización previsional,7759,647014.2622446517,772714.5609444785,83.73263491421916,Porcentaje,0.8417207186354254,82.08164914270766,85.38362068573066,7759,reliable,publish

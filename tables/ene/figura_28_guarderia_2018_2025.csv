@@ -1,0 +1,17 @@
+year,nationality,indicator,short_label,n,numerator,denominator,estimate,unit,standard_error_pp,ci_lower_percent,ci_upper_percent,sample_n,quality_classification,publication_recommendation,precision_status
+2018,Chilena,Servicio de guardería infantil,Guardería infantil,119147,1487279.6871369556,5339273.853397435,27.855467390768585,Porcentaje,0.3562110032307911,27.15713503256563,28.553799748971535,119147,reliable,publish,Disponible
+2018,Extranjera,Servicio de guardería infantil,Guardería infantil,3768,71363.00325048577,483245.6750441967,14.767437544880055,Porcentaje,1.2933640664904311,12.22804265371506,17.306832436045045,3768,reliable,publish,Disponible
+2019,Chilena,Servicio de guardería infantil,Guardería infantil,118524,1594228.2182059959,5351118.45163945,29.792429986623898,Porcentaje,,,,,,,No disponible para este ano
+2019,Extranjera,Servicio de guardería infantil,Guardería infantil,4958,107119.40361610026,588034.3706656351,18.216520829359805,Porcentaje,,,,,,,No disponible para este ano
+2020,Chilena,Servicio de guardería infantil,Guardería infantil,70717,1616387.2357526743,4520007.814175931,35.76071772892205,Porcentaje,,,,,,,No disponible para este ano
+2020,Extranjera,Servicio de guardería infantil,Guardería infantil,2973,126126.75988095872,541639.857910115,23.286092786378624,Porcentaje,,,,,,,No disponible para este ano
+2021,Chilena,Servicio de guardería infantil,Guardería infantil,93249,1541209.796363942,4702057.01072784,32.77735239805983,Porcentaje,,,,,,,No disponible para este ano
+2021,Extranjera,Servicio de guardería infantil,Guardería infantil,4168,125017.53612840814,604911.9848181118,20.66706219517193,Porcentaje,,,,,,,No disponible para este ano
+2022,Chilena,Servicio de guardería infantil,Guardería infantil,91451,1550348.0429374338,5086213.950797809,30.48137687354364,Porcentaje,,,,,,,No disponible para este ano
+2022,Extranjera,Servicio de guardería infantil,Guardería infantil,5540,134694.71862701015,666345.6638728278,20.21394089130243,Porcentaje,,,,,,,No disponible para este ano
+2023,Chilena,Servicio de guardería infantil,Guardería infantil,100314,1730950.7561381767,5286364.367272375,32.74368991389259,Porcentaje,,,,,,,No disponible para este ano
+2023,Extranjera,Servicio de guardería infantil,Guardería infantil,6619,141315.17962777746,686717.4998034866,20.57835713640859,Porcentaje,,,,,,,No disponible para este ano
+2024,Chilena,Servicio de guardería infantil,Guardería infantil,103947,1940996.9689260626,5487688.783585742,35.370026353021146,Porcentaje,,,,,,,No disponible para este ano
+2024,Extranjera,Servicio de guardería infantil,Guardería infantil,6887,157656.67654803125,679126.6539095305,23.214620666181865,Porcentaje,,,,,,,No disponible para este ano
+2025,Chilena,Servicio de guardería infantil,Guardería infantil,105239,2005411.506946472,5550277.9707551645,36.13173101443094,Porcentaje,0.3234153095539073,35.49773112331352,36.76573090554836,105239,reliable,publish,Disponible
+2025,Extranjera,Servicio de guardería infantil,Guardería infantil,7123,184078.1085901027,687114.1313822018,26.79003387978797,Porcentaje,1.3231908615582093,24.1946380011137,29.385429758462244,7123,reliable,publish,Disponible

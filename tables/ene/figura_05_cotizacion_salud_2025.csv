@@ -1,5 +1,3 @@
-migrant_status,response,weighted_n,share
-Chilenos,Si,5424916.843539715,89.70198627501827
-Chilenos,No,622794.1033588349,10.298013724981724
-Migrantes,Si,700718.3929483735,84.43805912309821
-Migrantes,No,129142.45442950098,15.561940876901785
+year,nationality,indicator,short_label,n,numerator,denominator,estimate,unit,standard_error_pp,ci_lower_percent,ci_upper_percent,sample_n,quality_classification,publication_recommendation
+2025,Chilena,Cotización de salud,Cotización de salud,113564,5477313.230574131,6104644.652851556,89.72370288605757,Porcentaje,0.16030910143038743,89.40944464314737,90.03796112896777,113564,reliable,publish
+2025,Extranjera,Cotización de salud,Cotización de salud,7758,648277.7955024324,772803.478366793,83.88650072751646,Porcentaje,0.8377402203361535,82.24332246972078,85.52967898531217,7758,reliable,publish

@@ -1,0 +1,17 @@
+year,nationality,indicator,short_label,n,numerator,denominator,estimate,unit,standard_error_pp,ci_lower_percent,ci_upper_percent,sample_n,quality_classification,publication_recommendation,precision_status
+2018,Chilena,Cotización de salud,Cotización de salud,129051,4922586.051416419,5897047.766047,83.47543121083118,Porcentaje,0.23997337419125,83.00497653928637,83.94588588237595,129051,reliable,publish,Disponible
+2018,Extranjera,Cotización de salud,Cotización de salud,4220,475960.63874684117,569412.5182502983,83.58801808737576,Porcentaje,1.2646740182869038,81.10501547170037,86.07102070305115,4220,reliable,publish,Disponible
+2019,Chilena,Cotización de salud,Cotización de salud,128417,4984898.591781112,5916341.564509906,84.25643681027142,Porcentaje,,,,,,,No disponible para este ano
+2019,Extranjera,Cotización de salud,Cotización de salud,5554,577912.4074816942,689352.9752502984,83.8340339753896,Porcentaje,,,,,,,No disponible para este ano
+2020,Chilena,Cotización de salud,Cotización de salud,78230,4633913.739384171,5152885.174575331,89.9285270754373,Porcentaje,,,,,,,No disponible para este ano
+2020,Extranjera,Cotización de salud,Cotización de salud,3383,568995.2220089679,647709.1131797924,87.84733925011567,Porcentaje,,,,,,,No disponible para este ano
+2021,Chilena,Cotización de salud,Cotización de salud,100689,4743671.61915857,5260116.459351218,90.18187440936723,Porcentaje,,,,,,,No disponible para este ano
+2021,Extranjera,Cotización de salud,Cotización de salud,4662,623051.2881218803,713927.05687608,87.2710008846221,Porcentaje,,,,,,,No disponible para este ano
+2022,Chilena,Cotización de salud,Cotización de salud,98729,5080857.866308244,5663782.463626677,89.70785687723658,Porcentaje,,,,,,,No disponible para este ano
+2022,Extranjera,Cotización de salud,Cotización de salud,6062,637133.023967452,759731.6880396589,83.86289975760401,Porcentaje,,,,,,,No disponible para este ano
+2023,Chilena,Cotización de salud,Cotización de salud,108074,5225035.286617903,5825235.962637414,89.69654311225933,Porcentaje,,,,,,,No disponible para este ano
+2023,Extranjera,Cotización de salud,Cotización de salud,7114,618038.1516992031,754759.3541580864,81.88545770176084,Porcentaje,,,,,,,No disponible para este ano
+2024,Chilena,Cotización de salud,Cotización de salud,111929,5403912.228702522,6037142.825590767,89.5110880232276,Porcentaje,,,,,,,No disponible para este ano
+2024,Extranjera,Cotización de salud,Cotización de salud,7479,613912.1773145596,755334.8061304014,81.27682880915373,Porcentaje,,,,,,,No disponible para este ano
+2025,Chilena,Cotización de salud,Cotización de salud,113564,5477313.230574131,6104644.652851556,89.72370288605757,Porcentaje,0.16030910143038743,89.40944464314737,90.03796112896777,113564,reliable,publish,Disponible
+2025,Extranjera,Cotización de salud,Cotización de salud,7758,648277.7955024324,772803.478366793,83.88650072751646,Porcentaje,0.8377402203361535,82.24332246972078,85.52967898531217,7758,reliable,publish,Disponible

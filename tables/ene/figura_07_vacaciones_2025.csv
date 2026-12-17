@@ -1,5 +1,3 @@
-migrant_status,response,weighted_n,share
-Chilenos,Si,5076424.654743042,84.26723768609241
-Chilenos,No,947772.642020683,15.732762313907589
-Migrantes,Si,669610.8865415022,81.10070954466116
-Migrantes,No,156042.66236210597,18.899290455338832
+year,nationality,indicator,short_label,n,numerator,denominator,estimate,unit,standard_error_pp,ci_lower_percent,ci_upper_percent,sample_n,quality_classification,publication_recommendation
+2025,Chilena,Vacaciones pagadas,Vacaciones pagadas,113237,5125232.864117479,6080711.079941748,84.28673549420766,Porcentaje,0.1972505482208663,83.90005993964547,84.67341104876986,113237,reliable,publish
+2025,Extranjera,Vacaciones pagadas,Vacaciones pagadas,7725,620758.4667555399,769016.1026675103,80.72112724327819,Porcentaje,0.8743507283644693,79.00613881853545,82.43611566802096,7725,reliable,publish

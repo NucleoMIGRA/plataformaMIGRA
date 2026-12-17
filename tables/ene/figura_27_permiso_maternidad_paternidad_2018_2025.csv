@@ -1,0 +1,17 @@
+year,nationality,indicator,short_label,n,numerator,denominator,estimate,unit,standard_error_pp,ci_lower_percent,ci_upper_percent,sample_n,quality_classification,publication_recommendation,precision_status
+2018,Chilena,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,125583,4383406.911255074,5702003.369759948,76.87485655483948,Porcentaje,0.2921796679506174,76.30205424341489,77.44765886626406,125583,reliable,publish,Disponible
+2018,Extranjera,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,3961,388328.2860634959,528126.0739373318,73.52946677455192,Porcentaje,1.5438597212933662,70.49827095320363,76.56066259590023,3961,reliable,publish,Disponible
+2019,Chilena,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,125097,4412293.966890694,5723006.368710212,77.09748482920328,Porcentaje,,,,,,,No disponible para este ano
+2019,Extranjera,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,5264,461441.971772844,634081.7696225832,72.77325951943115,Porcentaje,,,,,,,No disponible para este ano
+2020,Chilena,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,75222,4045217.368856016,4904706.657708638,82.4762345878162,Porcentaje,,,,,,,No disponible para este ano
+2020,Extranjera,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,3160,461737.1254017735,590792.4796701694,78.15555229469989,Porcentaje,,,,,,,No disponible para este ano
+2021,Chilena,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,98182,4154840.8008318446,5066616.892319058,82.00424245872118,Porcentaje,,,,,,,No disponible para este ano
+2021,Extranjera,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,4426,511391.826088453,665164.6471072582,76.88199129530568,Porcentaje,,,,,,,No disponible para este ano
+2022,Chilena,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,96276,4394838.301713164,5474348.46268008,80.2805727781819,Porcentaje,,,,,,,No disponible para este ano
+2022,Extranjera,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,5833,536262.883313372,722736.3455009093,74.19896434594037,Porcentaje,,,,,,,No disponible para este ano
+2023,Chilena,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,105731,4514131.002837765,5662286.8286473835,79.7227540646525,Porcentaje,,,,,,,No disponible para este ano
+2023,Extranjera,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,6928,512576.72947610315,726867.4928627207,70.51859307359486,Porcentaje,,,,,,,No disponible para este ano
+2024,Chilena,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,109741,4770420.388627711,5881627.103014666,81.10715462023428,Porcentaje,,,,,,,No disponible para este ano
+2024,Extranjera,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,7283,512199.46764225536,728628.4955809199,70.29638159208825,Porcentaje,,,,,,,No disponible para este ano
+2025,Chilena,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,111343,4888474.099741589,5945327.322476258,82.22380088747606,Porcentaje,0.2185945169925203,81.79528416476523,82.65231761018687,111343,reliable,publish,Disponible
+2025,Extranjera,Permiso de maternidad o paternidad,Permiso de maternidad/paternidad,7545,554547.9300228811,743150.5250918659,74.62121216348864,Porcentaje,0.9975647622761322,72.66454469174815,76.57787963522912,7545,reliable,publish,Disponible

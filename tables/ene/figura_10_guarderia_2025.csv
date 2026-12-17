@@ -1,5 +1,3 @@
-migrant_status,response,weighted_n,share
-Chilenos,Si,1064053.5370255443,44.276568870539975
-Chilenos,No,1339144.2810726124,55.723431129460025
-Migrantes,Si,105192.53161026232,31.004491708910095
-Migrantes,No,234089.05570900993,68.9955082910899
+year,nationality,indicator,short_label,n,numerator,denominator,estimate,unit,standard_error_pp,ci_lower_percent,ci_upper_percent,sample_n,quality_classification,publication_recommendation
+2025,Chilena,Servicio de guardería infantil,Guardería infantil,105239,2005411.506946472,5550277.9707551645,36.13173101443094,Porcentaje,0.3234153095539073,35.49773112331352,36.76573090554836,105239,reliable,publish
+2025,Extranjera,Servicio de guardería infantil,Guardería infantil,7123,184078.1085901027,687114.1313822018,26.79003387978797,Porcentaje,1.3231908615582093,24.1946380011137,29.385429758462244,7123,reliable,publish
