@@ -325,8 +325,8 @@ run_ene <- function(
       "Dias pagados por enfermedad","Permiso de maternidad o paternidad","Guarderia infantil",
       "Participacion extranjera en la poblacion","Stock estimado de poblacion","Estructura etaria",
       "Distribucion del empleo extranjero por actividad","Participacion extranjera dentro de cada actividad",
-      "Participacion extranjera en la poblacion regional","Cambio regional",
-      "Participacion extranjera en el empleo nacional","Participacion extranjera en el empleo regional",
+      "Participacion extranjera en la poblacion regional","Participacion extranjera en el empleo regional",
+      "Cambio regional","Participacion extranjera en el empleo nacional",
       "Distribucion regional del empleo extranjero","Ocupacion formal","Cotizacion previsional",
       "Cotizacion de salud","Seguro de desempleo","Vacaciones pagadas","Dias pagados por enfermedad",
       "Permiso de maternidad o paternidad","Guarderia infantil","Brechas de proteccion social",
@@ -338,15 +338,15 @@ run_ene <- function(
       "dias_pagados_enfermedad_2025","permiso_maternidad_paternidad_2025","guarderia_2025",
       "share_poblacion_extranjera_2012_2025","stock_poblacion_2012_2025","estructura_etaria_2012_2025",
       "distribucion_empleo_extranjero_actividad_2025","participacion_extranjera_actividad_2025",
-      "share_poblacion_extranjera_region_2025","cambio_region_2012_2025",
-      "participacion_extranjera_empleo_nacional_2012_2025","participacion_extranjera_empleo_regional_2025",
+      "share_poblacion_extranjera_region_2025","participacion_extranjera_empleo_regional_2025",
+      "cambio_region_2012_2025","participacion_extranjera_empleo_nacional_2012_2025",
       "distribucion_regional_empleo_extranjero_2025","ocupacion_formal_2018_2025",
       "cotizacion_previsional_2018_2025","cotizacion_salud_2018_2025","seguro_desempleo_2018_2025",
       "vacaciones_2018_2025","dias_pagados_enfermedad_2018_2025","permiso_maternidad_paternidad_2018_2025",
       "guarderia_2018_2025","brechas_proteccion_social_2025","brechas_comparadas_2018_2025"
     )
     tibble(number=seq_along(titles),filename=sprintf("figura_%02d_%s",seq_along(stems),stems),
-           title=titles,status=if_else(number %in% c(14,15,18,19,20,30),"nueva",
+           title=titles,status=if_else(number %in% c(14,15,17,19,20,30),"nueva",
                                       if_else(number==29,"reemplazo","corregida")))
   }
 
@@ -626,8 +626,8 @@ run_ene <- function(
       "Participaci\u00f3n extranjera en la poblaci\u00f3n total","Poblaci\u00f3n estimada por nacionalidad",
       "Estructura etaria por nacionalidad, 2012 y 2025","Distribuci\u00f3n del empleo extranjero por actividad econ\u00f3mica",
       "Participaci\u00f3n extranjera dentro de cada actividad econ\u00f3mica",
-      "Participaci\u00f3n extranjera en la poblaci\u00f3n regional, 2025","Cambio regional de la participaci\u00f3n extranjera, 2012-2025",
-      "Participaci\u00f3n extranjera dentro del empleo nacional","Participaci\u00f3n extranjera dentro del empleo regional, 2025",
+      "Participaci\u00f3n extranjera en la poblaci\u00f3n regional, 2025","Participaci\u00f3n extranjera dentro del empleo regional, 2025",
+      "Cambio regional de la participaci\u00f3n extranjera, 2012-2025","Participaci\u00f3n extranjera dentro del empleo nacional",
       "Distribuci\u00f3n regional del empleo extranjero, 2025","Formalidad laboral, 2018-2025",
       "Cotizaci\u00f3n previsional, 2018-2025","Cotizaci\u00f3n de salud, 2018-2025","Seguro de desempleo, 2018-2025",
       "Vacaciones pagadas, 2018-2025","D\u00edas pagados por enfermedad, 2018-2025",
@@ -640,42 +640,42 @@ run_ene <- function(
       "Foreign-national share of the total population","Estimated population by nationality",
       "Age structure by nationality, 2012 and 2025","Distribution of foreign-national employment by economic activity",
       "Foreign-national share of employment within each economic activity",
-      "Foreign-national share of the regional population, 2025","Change in the regional foreign-national share, 2012-2025",
-      "Foreign-national share of national employment","Foreign-national share of regional employment, 2025",
+      "Foreign-national share of the regional population, 2025","Foreign-national share of regional employment, 2025",
+      "Change in the regional foreign-national share, 2012-2025","Foreign-national share of national employment",
       "Regional distribution of foreign-national employment, 2025","Formal employment, 2018-2025",
       "Pension contributions, 2018-2025","Health contributions, 2018-2025","Unemployment insurance, 2018-2025",
       "Paid vacation, 2018-2025","Paid sick leave, 2018-2025","Maternity or paternity leave, 2018-2025",
       "Childcare provision, 2018-2025","Social-protection gaps, 2025","Social-protection gaps, 2018 and 2025")
     family <- c(rep("Panorama laboral",3),rep("Protecci\u00f3n social",7),rep("Poblaci\u00f3n",3),
-                rep("Actividad econ\u00f3mica",2),rep("Territorio",2),"Panorama laboral",rep("Territorio",2),
+                rep("Actividad econ\u00f3mica",2),rep("Territorio",3),"Panorama laboral","Territorio",
                 rep("Evoluci\u00f3n reciente",8),rep("Brechas y cambios",2))
     period <- c("2012-2025","2012-2025","2025",rep("2025",7),"2012-2025","2012-2025","2012 y 2025",
-                "2025","2025","2025","2012 y 2025","2012-2025","2025","2025",rep("2018-2025",8),"2025","2018 y 2025")
+                "2025","2025","2025","2025","2012 y 2025","2012-2025","2025",rep("2018-2025",8),"2025","2018 y 2025")
     universe <- case_when(
       base$number %in% c(1,2) ~ "Poblaci\u00f3n de 15 a\u00f1os o m\u00e1s con nacionalidad clasificable",
       base$number %in% c(3,21) ~ "Poblaci\u00f3n ocupada con formalidad clasificable",
       base$number %in% c(4:10,22:30) ~ "Trabajadores dependientes ocupados con respuesta v\u00e1lida",
       base$number==13 ~ "Poblaci\u00f3n de 15 a\u00f1os o m\u00e1s con edad y nacionalidad clasificables",
-      base$number %in% c(14,15,18:20) ~ "Poblaci\u00f3n ocupada con nacionalidad clasificable",
+      base$number %in% c(14,15,17,19,20) ~ "Poblaci\u00f3n ocupada con nacionalidad clasificable",
       TRUE ~ "Poblaci\u00f3n con nacionalidad clasificable"
     )
     denominator <- case_when(
       base$number==1 ~ "Poblaci\u00f3n de 15 a\u00f1os o m\u00e1s del grupo",
       base$number==2 ~ "Poblaci\u00f3n de 15 a\u00f1os o m\u00e1s del grupo",
       base$number %in% c(3:10,21:28) ~ "Respuestas v\u00e1lidas del universo elegible",
-      base$number %in% c(11,18) ~ "Total nacional del universo correspondiente",
+      base$number %in% c(11,19) ~ "Total nacional del universo correspondiente",
       base$number %in% c(14,20) ~ "Total nacional de ocupados extranjeros clasificados",
       base$number==15 ~ "Total de ocupados de cada actividad clasificada",
-      base$number %in% c(16,17) ~ "Poblaci\u00f3n de cada regi\u00f3n",
-      base$number==19 ~ "Total de ocupados de cada regi\u00f3n",
+      base$number %in% c(16,18) ~ "Poblaci\u00f3n de cada regi\u00f3n",
+      base$number==17 ~ "Total de ocupados de cada regi\u00f3n",
       base$number %in% c(29,30) ~ "Diferencia entre coberturas chilena y extranjera",
       TRUE ~ "Total del grupo representado"
     )
     description_es <- case_when(
       base$number==1 ~ "Evoluci\u00f3n anual de la fuerza de trabajo como porcentaje de la poblaci\u00f3n de 15 a\u00f1os o m\u00e1s.",
       base$number==2 ~ "Evoluci\u00f3n anual de la poblaci\u00f3n ocupada como porcentaje de la poblaci\u00f3n de 15 a\u00f1os o m\u00e1s.",
-      base$number==18 ~ "Evoluci\u00f3n del peso de las personas extranjeras dentro del empleo nacional.",
-      base$number==19 ~ "Porcentaje del empleo regional correspondiente a personas de nacionalidad extranjera.",
+      base$number==19 ~ "Evoluci\u00f3n del peso de las personas extranjeras dentro del empleo nacional.",
+      base$number==17 ~ "Porcentaje del empleo regional correspondiente a personas de nacionalidad extranjera.",
       base$number==20 ~ "Distribuci\u00f3n de las personas ocupadas extranjeras entre las regiones del pa\u00eds.",
       base$number==14 ~ "Ocho actividades que concentran la mayor proporci\u00f3n del empleo extranjero clasificado.",
       base$number==15 ~ "Ocho actividades publicables con mayor participaci\u00f3n extranjera dentro de su empleo.",
@@ -687,8 +687,8 @@ run_ene <- function(
     description_en <- case_when(
       base$number==1 ~ "Annual labor-force share of the population aged 15 and over.",
       base$number==2 ~ "Annual employed share of the population aged 15 and over.",
-      base$number==18 ~ "Trend in foreign nationals as a share of national employment.",
-      base$number==19 ~ "Foreign nationals as a share of employment in each region.",
+      base$number==19 ~ "Trend in foreign nationals as a share of national employment.",
+      base$number==17 ~ "Foreign nationals as a share of employment in each region.",
       base$number==20 ~ "Distribution of employed foreign nationals across Chilean regions.",
       base$number==14 ~ "Eight activities accounting for the largest shares of classified foreign-national employment.",
       base$number==15 ~ "Eight publishable activities with the highest foreign-national employment shares.",
@@ -706,15 +706,16 @@ run_ene <- function(
       weight="fact_anual",
       methodological_note="Nacionalidad M49; 152 identifica nacionalidad chilena. Nacionalidad no equivale a pa\u00eds de nacimiento.",
       precision_scope=case_when(
-        number %in% c(3:10,14,15,18,19,21:30) ~ "Precisi\u00f3n disponible para 2018 y/o 2025 seg\u00fan el producto",
+        number %in% c(3:10,14,15,17,19,21:30) ~ "Precisi\u00f3n disponible para 2018 y/o 2025 seg\u00fan el producto",
         TRUE ~ "Serie descriptiva; precisi\u00f3n no implementada para todos los a\u00f1os"))
   }
 
   product_crosswalk <- function(manifest) {
+    previous_number <- c(1:16,19,17,18,20:30)
     manifest %>% mutate(
-      old_number=c(1:29,31),
-      old_png=c(png_file[1:29],"figura_31_brechas_comparadas_2018_2025.png"),
-      action=case_when(number==30~"renumerar",number %in% c(13,15,19)~"corregir",TRUE~"conservar")) %>%
+      old_number=previous_number,
+      old_png=sub("^figura_[0-9]{2}_",sprintf("figura_%02d_",previous_number),png_file),
+      action=if_else(old_number==number,"conservar","renumerar")) %>%
       select(old_number,new_number=number,old_png,new_png=png_file,title_es,action)
   }
 
@@ -784,18 +785,18 @@ run_ene <- function(
     data[[16]] <- outputs$regional_population %>% filter(year==2025L,nationality=="Extranjera") %>%
       transmute(year,region,region_name,n,numerator=population,denominator=regional_total,
                 estimate=population_share,unit="Porcentaje",precision_status="No evaluada para poblacion regional")
-    data[[17]] <- outputs$regional_population %>% filter(nationality=="Extranjera") %>%
-      transmute(year,region,region_name,n,numerator=population,denominator=regional_total,
-                estimate=population_share,unit="Porcentaje",precision_status="Cambio temporal descriptivo")
-    data[[18]] <- national %>% filter(nationality=="Extranjera") %>% transmute(
-      year,n=n_occupied,numerator=occupied_population,denominator=total_occupied,
-      estimate=employment_share,unit="Porcentaje") %>% left_join(employment_precision,by="year") %>%
-      mutate(precision_status=if_else(is.na(standard_error_pp),"No disponible para este ano","Disponible"))
-    data[[19]] <- outputs$regional_employment %>% transmute(
+    data[[17]] <- outputs$regional_employment %>% transmute(
       year=2025L,region,region_name,n=n_occupied_Extranjera,numerator=occupied_expanded_Extranjera,
       denominator=occupied_total,estimate=foreign_share_regional_employment,
       national_reference=national_foreign_employment_share,unit="Porcentaje") %>%
       left_join(regional_precision,by="region_name")
+    data[[18]] <- outputs$regional_population %>% filter(nationality=="Extranjera") %>%
+      transmute(year,region,region_name,n,numerator=population,denominator=regional_total,
+                estimate=population_share,unit="Porcentaje",precision_status="Cambio temporal descriptivo")
+    data[[19]] <- national %>% filter(nationality=="Extranjera") %>% transmute(
+      year,n=n_occupied,numerator=occupied_population,denominator=total_occupied,
+      estimate=employment_share,unit="Porcentaje") %>% left_join(employment_precision,by="year") %>%
+      mutate(precision_status=if_else(is.na(standard_error_pp),"No disponible para este ano","Disponible"))
     data[[20]] <- outputs$regional_employment %>% transmute(
       year=2025L,region,region_name,n=n_occupied_Extranjera,numerator=occupied_expanded_Extranjera,
       denominator=sum(occupied_expanded_Extranjera),estimate=foreign_employment_distribution,
@@ -851,20 +852,20 @@ run_ene <- function(
     plots[[15]] <- horizontal_bar(data[[15]],"activity_plot","estimate",reference=first(data[[15]]$national_reference))
     data[[16]]$region_plot <- region_factor(data[[16]]$region_name)
     plots[[16]] <- horizontal_bar(data[[16]],"region_plot","estimate")
-    d17 <- data[[17]] %>% mutate(region_plot=region_factor(region_name),year=factor(year))
-    plots[[17]] <- ggplot(d17,aes(y=region_plot,x=estimate,color=year))+
+    data[[17]]$region_plot <- region_factor(data[[17]]$region_name)
+    plots[[17]] <- horizontal_bar(data[[17]],"region_plot","estimate",reference=first(data[[17]]$national_reference))
+    d18 <- data[[18]] %>% mutate(region_plot=region_factor(region_name),year=factor(year))
+    plots[[18]] <- ggplot(d18,aes(y=region_plot,x=estimate,color=year))+
       geom_line(aes(group=region_plot),color="#C6D1DB",linewidth=1)+geom_point(size=2.8)+
       scale_color_manual(values=c(`2012`="#93A4B8",`2025`="#2F7FB8"))+
       scale_x_continuous(labels=function(x)paste0(x,"%"),expand=expansion(mult=c(.02,.12)))+
       labs(x="Participaci\u00f3n en la poblaci\u00f3n regional",y=NULL)+theme_datamigra()
-    plots[[18]] <- ggplot(data[[18]],aes(year,estimate))+geom_line(color="#2F7FB8",linewidth=1.15)+
-      geom_point(color="#2F7FB8",size=2.5)+geom_text(data=data[[18]]%>%filter(year==2025),
+    plots[[19]] <- ggplot(data[[19]],aes(year,estimate))+geom_line(color="#2F7FB8",linewidth=1.15)+
+      geom_point(color="#2F7FB8",size=2.5)+geom_text(data=data[[19]]%>%filter(year==2025),
       aes(label=fmt_pct(estimate)),vjust=-1,size=3.8,color="#16324F")+
-      scale_x_continuous(breaks=data[[18]]$year)+scale_y_continuous(labels=function(x)paste0(x,"%"),
+      scale_x_continuous(breaks=data[[19]]$year)+scale_y_continuous(labels=function(x)paste0(x,"%"),
       expand=expansion(mult=c(.04,.16)))+labs(x=NULL,y="Participaci\u00f3n en el empleo nacional")+
       theme_datamigra()+theme(legend.position="none")+coord_cartesian(clip="off")
-    data[[19]]$region_plot <- region_factor(data[[19]]$region_name)
-    plots[[19]] <- horizontal_bar(data[[19]],"region_plot","estimate",reference=first(data[[19]]$national_reference))
     data[[20]]$region_plot <- region_factor(data[[20]]$region_name)
     plots[[20]] <- horizontal_bar(data[[20]],"region_plot","estimate")
     plots[[21]] <- line_plot(data[[21]],"estimate","Tasa de formalidad")
@@ -892,7 +893,7 @@ run_ene <- function(
     manifest <- editorial_manifest(); crosswalk <- product_crosswalk(manifest)
     data <- build_figure_data(outputs,precision); plots <- build_plots(data)
     dimensions <- tibble(number=1:30,width=8.8,height=5.8) %>% mutate(
-      height=case_when(number %in% c(14:17,19,20,29:30)~7.6,number==13~6.2,TRUE~height))
+      height=case_when(number %in% c(14:18,20,29:30)~7.6,number==13~6.2,TRUE~height))
     active_figures <- c(file.path(figures_dir,manifest$png_file),
                         file.path(figures_dir,sub("[.]png$",".pdf",manifest$png_file)))
     active_tables <- file.path(figure_tables_dir,manifest$csv_file)
@@ -911,8 +912,8 @@ run_ene <- function(
 
     if (requireNamespace("patchwork",quietly=TRUE)) {
       sheets <- list(
-        panorama=c(1,2,3,18,21),proteccion_2025=4:10,poblacion=c(11:13),
-        actividad=14:15,territorio=c(16,17,19,20),evolucion=22:28,brechas=29:30)
+        panorama=c(1,2,3,19,21),proteccion_2025=4:10,poblacion=c(11:13),
+        actividad=14:15,territorio=c(16:18,20),evolucion=22:28,brechas=29:30)
       for (sheet_name in names(sheets)) {
         ids <- sheets[[sheet_name]]
         titled <- map(ids,~plots[[.x]]+labs(title=sprintf("%02d. %s",.x,manifest$title_es[[.x]]))+
